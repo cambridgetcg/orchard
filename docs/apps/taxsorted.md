@@ -18,7 +18,7 @@ taxsorted.io is maintained by other hands (Beta, Fable), so any iOS work goes to
 
 ## Why it is blocked
 
-1. **The copyright holder of record is not settled, and an AGPL §7 App Store permission is the recommended protection.** Both are Yu's call, with legal review; nothing below is a legal conclusion.
+1. **The copyright holder of record is not settled, and an AGPL §7 App Store permission is the recommended protection.** Both are Yu's call, with legal review.
    - The code is plain AGPL-3.0, with no additional permissions and no CONTRIBUTING, CLA or DCO.
    - The FSF's position (2010) is that the App Store's Usage Rules add restrictions the GPL family forbids, and Apple's current terms (updated 2026-09-14) still carry those Usage Rules. This is not settled law.
    - A copyright holder can publish its own AGPL code. Signal-iOS is plain AGPLv3, and Signal ships it because it holds the copyright.
@@ -104,7 +104,7 @@ This waits for Yu's 2027–28 filing decision. Each item below is work in a repo
 
 ## DRAFT: AGPL-3.0 §7 additional permission for App Store distribution
 
-> **Draft for Yu and legal review. This is not legal advice and is not in effect.** It follows the common App Store exception pattern, such as the additional permission Open Whisper Systems added to libsignal-protocol-c in 2016, but the wording is orchard's own. Before it can mean anything, the copyright holder of record has to be established, and every contributor's rights have to be held by, or licensed to, that holder.
+> **Draft for Yu and legal review; not in effect.** It follows the common App Store exception pattern, such as the additional permission Open Whisper Systems added to libsignal-protocol-c in 2016, but the wording is orchard's own. Before it can mean anything, the copyright holder of record has to be established, and every contributor's rights have to be held by, or licensed to, that holder.
 
 ```text
 Additional permission under GNU AGPL version 3, section 7
