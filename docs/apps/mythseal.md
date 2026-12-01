@@ -66,17 +66,17 @@ Each item lands on a rung when its proof runs:
 - items 5–10 at `native-project` (`orchard conform --check`). The branch records both rungs as reached for its items;
 - the save and export behaviour at `simulator`, and then at `device` on Yu's iPhone. Neither has run.
 
-## Store preparation (drafts for Yu)
+## Store preparation (confirmed by Yu on 2026-12-01; not yet entered in App Store Connect)
 
-Nothing below has been entered in App Store Connect. Each part is a draft for Yu.
+Yu confirmed the recommended store answers, scope and review notes on 2026-12-01 ([DECISIONS D5](../DECISIONS.md)). Nothing below has been entered in App Store Connect yet (human portal step).
 
 ### App Privacy
 
-The intended answer is **Data Not Collected**. Enter it only after a zero-network check in a real WKWebView, on the simulator, shows no requests leave the app. The Chromium smoke test is not evidence for this.
+Confirmed answer: **Data Not Collected** (verify zero outbound network requests in a real WKWebView before clicking Submit; the Chromium smoke test is not evidence for WKWebView).
 
-The privacy policy URL is `https://mythseal.com/privacy.html`. It returns 404 today, and it must name Mindicraft Limited before it is used.
+The privacy policy URL is `https://mythseal.com/privacy.html`. **Live as of 2026-12-01** (v0.5.2 deploy `ae33a79`, PR #30 `82b5d50`; returns HTTP 200 after redirect to `/privacy`, naming Mindicraft Limited, company 13782045, Cambridge CB4 0WS and `hello@mindicraft.com`; verified by `orchard doctor mythseal --online`).
 
-### Age rating questionnaire: DRAFT answers
+### Age rating questionnaire: confirmed answers (2026-12-01)
 
 The mappings are from Apple's age-ratings page, checked 2026-10-20 ([FACTS.md](../FACTS.md#app-review-and-submission)). The answers are Yu's to give.
 
@@ -119,12 +119,12 @@ Use an international-format phone number (+44…) for the App Review contact.
   - or Yu explicitly OKs `orchard sim mythseal --screenshot` at a moment Yu says capture is OK.
 - **Content:** show the app in use (2.3.3). Keep references to other franchises, such as Bandai, One Piece or "Shanhai Bestiary", out of the screenshots and metadata (2.3.7, 5.2).
 
-## Open questions for Yu
+## Open questions for Yu (updated 2026-12-01)
 
 1. **IP:** who owns Mythseal's code and art today, and how does Mindicraft get a licence or assignment (5.2.1)?
 2. **Marketing version:** package.json says 0.5.1, but the content is v0.6.0-era. Which number goes to the store?
 3. **Store name:** "Mythseal" or "萬象契 Mythseal"? Availability on the App Store has not been checked, and no trademark clearance has been done.
-4. **Privacy:** what wording, which contact address, and is Mindicraft registered with the ICO? When does `/privacy.html` go live?
-5. **Store answers:** the age-rating answers above, the territories, and the EU.
-6. **Scope:** confirm iPhone-only portrait, plus offline guest play with save export and import, for the first TestFlight.
+4. **Privacy:** **live 2026-12-01** at `https://mythseal.com/privacy.html` (Mindicraft Limited, `hello@mindicraft.com`, Cambridge CB4 0WS). Confirm whether Mindicraft Limited needs an ICO fee registration or is exempt.
+5. **Store answers:** **confirmed 2026-12-01** (D5: age rating answers above, exclude CHN & VNM, hold EU until DSA trader details are entered, review notes above). Enter them in App Store Connect.
+6. **Scope:** **confirmed 2026-12-01** (D5: iPhone-only portrait, offline guest play with save export and import).
 7. **Licence:** which licence, if any, for the public repo?

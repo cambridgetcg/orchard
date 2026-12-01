@@ -2,6 +2,27 @@
 
 This is a dated log of what has been decided, by whom, and why, followed by what is still open. Add new entries at the top of their section, and don't rewrite old ones: if a decision changes, add a new entry that says what it supersedes.
 
+## 2026-12-01: Yu's Mythseal store submission & Steam decisions
+
+Confirmed directly by Yu on 2026-12-01 ("yes to publish mythseal privacy page. yes to all and go for what you recommended. confirm store submission decisions"):
+
+### D5. Mythseal App Store submission defaults confirmed
+
+- **Privacy policy live:** `https://mythseal.com/privacy.html` (deployed 2026-12-01 in v0.5.2 `ae33a79`, PR #30 `82b5d50`; returns HTTP 200 via `/privacy`, checked by `orchard doctor mythseal --online`). Names **Mindicraft Limited (company 13782045)**, Cambridge CB4 0WS registered office, and `hello@mindicraft.com`.
+- **First-release scope:** iPhone-only, portrait-only (`TARGETED_DEVICE_FAMILY = 1`, `UIInterfaceOrientationPortrait`), offline guest play with local save export/import and Library mirror (no accounts, IAP, ads or tracking).
+- **App Privacy:** **Data Not Collected** (enter in App Store Connect alongside zero-network verification in WKWebView).
+- **Age rating questionnaire:** Draft answers in [apps/mythseal.md](apps/mythseal.md) confirmed (Infrequent/mild cartoon/fantasy violence; Infrequent horror/fear themes; None for all other content categories; No simulated gambling; No loot boxes; No unrestricted web access; No UGC/messaging/social media/advertising/contests/health; expected **9+**).
+- **Territories:** Exclude China mainland (`CHN`) and Vietnam (`VNM`). Include non-excluded storefronts (HK, TW, MO, SG, MY, UK, US, etc.). Hold EU until the DSA trader declaration is entered in App Store Connect (or exclude EU for initial submission).
+- **Review notes:** Approved draft in [apps/mythseal.md](apps/mythseal.md) (verify against the exact submitted build before clicking Submit; supply an international `+44…` App Review contact number).
+- **Still open for portal entry / legal record:** store listing name availability check ("Mythseal" vs "萬象契 Mythseal"), marketing version choice (`0.5.1` vs `0.6.0`), written IP assignment/licence to Mindicraft Limited if App Review 5.2.1 asks, ICO fee/exemption confirmation, and repo licence choice.
+
+### D6. Mythseal Steam release pipeline
+
+- **Desktop shell:** Electron (`desktop/`, isolated from root `npm ci`, Xcode Cloud and mobile CI), reusing `npm run build:native` unchanged on fixed secure origin `mythseal://app` with zero outbound network access.
+- **Targets:** Windows x64 + macOS Universal + Linux x64 (native Steam Deck).
+- **Saves:** Durable OS mirror aligned to Steam Auto-Cloud (`WinAppDataRoaming`, `MacAppSupport`, `LinuxXdgDataHome` → `Mythseal/saves/mythseal/journey.v5.json`) with no Steamworks SDK binaries in the public repository.
+- **Release CI:** `.github/workflows/steam.yml` in `cambridgetcg/mythseal` (dry-run by default; non-default beta branch only; manual promotion to `default` in Steamworks Partner).
+
 ## 2026-10-20: Yu's decisions
 
 These four choices reached the orchard agents through the build brief. They are recorded here as choices, not as quotations, because no verbatim wording from Yu is on file. Where a reason is given, it is the reason on record in the research and design notes; Yu may have had others.
@@ -99,9 +120,9 @@ These are trimmed from the 2026-10-20 completeness critique to the items D1–D4
 8. Who owns Mythseal's IP, and the licence or assignment to Mindicraft.
 9. Store name ("Mythseal" or "萬象契 Mythseal"); availability is not checked.
 10. Marketing version (package.json says 0.5.1; the content is v0.6.0-era).
-11. Privacy page wording under Mindicraft, a privacy contact, Mindicraft's ICO registration, and when `/privacy.html` gets deployed (it returns 404 today).
-12. Age-rating answers, territories, and the review notes (drafts on the app page).
-13. Confirm iPhone-only portrait, and the native scope (offline guest plus save export and import) for the first flight.
+11. ~~Privacy page wording under Mindicraft, a privacy contact, and when `/privacy.html` gets deployed~~ — **live 2026-12-01** (`https://mythseal.com/privacy.html` → HTTP 200, Mindicraft Limited, `hello@mindicraft.com`, Cambridge CB4 0WS). Mindicraft's UK ICO fee/exemption status remains a compliance check for Yu.
+12. ~~Age-rating answers, territories, and the review notes~~ — **confirmed 2026-12-01** (D5: draft answers, exclude CHN/VNM, hold EU pending DSA trader declaration, draft review notes). Still needs entry into App Store Connect by Yu.
+13. ~~Confirm iPhone-only portrait, and the native scope (offline guest plus save export and import) for the first flight~~ — **confirmed 2026-12-01** (D5).
 14. A licence for the public mythseal repo, and trademark clearance for the name.
 
 **TaxSorted** (details in [apps/taxsorted.md](apps/taxsorted.md))
