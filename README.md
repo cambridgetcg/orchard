@@ -40,7 +40,7 @@ node bin/orchard template ci-post-clone mythseal   # the rendered Xcode Cloud sc
 node bin/orchard sim mythseal               # simulator loop; needs local Xcode
 ```
 
-`conform --write`, `key import` and `key gh-secret` change things (the app's iOS project, the Keychain and GitHub respectively). Read [AGENTS.md](AGENTS.md) before running them.
+`conform --write`, `key import` and `key gh-secret` change things (the app's iOS project, the Keychain and GitHub respectively). Read [AI.md](AI.md) before running them.
 
 ## Apps
 
@@ -56,7 +56,7 @@ Per-app notes: [docs/apps/mythseal.md](docs/apps/mythseal.md), [docs/apps/taxsor
 ## Docs
 
 - [DESIGN.md](DESIGN.md): the contract (ladder, routes, CLI, modules, keys, bridge, principles).
-- [AGENTS.md](AGENTS.md): how agents work here, and the machinery facts of this Mac.
+- [AI.md](AI.md): how agents work here, and the machinery facts of this Mac.
 - [docs/RUNBOOK.md](docs/RUNBOOK.md): the steps only Yu, as Account Holder, can do (in Cantonese).
 - [docs/FACTS.md](docs/FACTS.md): dated, sourced facts about Apple, Xcode, Capacitor and CI.
 - [docs/DECISIONS.md](docs/DECISIONS.md): what has been decided, and what is still Yu's call.
